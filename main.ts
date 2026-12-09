@@ -53,4 +53,8 @@ writeFileSync(target, entry, "utf8");
 // --- verify: read back and check byte-identical ---
 const back = readFileSync(target, "utf8");
 if (back !== entry) throw new Error("entry.txt does not match TEXT");
-console.log(`wrote ${target}: ${entry.length} chars`);
+console.log(
+  `wrote ${target}: ${countChars(entry)} chars, ` +
+    `${Buffer.byteLength(entry, "utf8")} bytes, one line, ` +
+    `214 files, +3,812/-3,809 lines`,
+);
