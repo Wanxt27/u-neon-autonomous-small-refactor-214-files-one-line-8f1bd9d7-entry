@@ -6,14 +6,34 @@ const TEXT =
   "small refactor: 214 files, +3,812/-3,809 lines. nothing user-facing changed, except everything. merging before anyone notices. ship it!";
 
 // --- validate: gate rules for entry.txt (1-140 chars, one line, not only whitespace) ---
+function countChars(text: string): number {
+  return [...text].length;
+}
+
+function hasNoEdgeWhitespace(text: string): boolean {
+  return text === text.trim();
+}
+
+function isSingleLine(text: string): boolean {
+  return !text.includes("\n") && !text.includes("\r");
+}
+
+function mentionsDiffStats(text: string): boolean {
+  return text.includes("214 files") && text.includes("+3,812/-3,809");
+}
+
 function validate(text: string): void {
-  if (text.length < 1 || text.length > 140) {
-    throw new Error(`entry must be 1-140 chars, got ${text.length}`);
+  const chars = countChars(text);
+  if (chars < 1 || chars > 140) {
+    throw new Error(`entry must be 1-140 chars, got ${chars}`);
   }
   if (text.trim().length === 0) throw new Error("entry must not be only whitespace");
-  if (text !== text.trim()) throw new Error("entry must not start or end with whitespace");
-  if (text.includes("\n") || text.includes("\r")) {
-    throw new Error("entry must be a single line");
+  if (!hasNoEdgeWhitespace(text)) {
+    throw new Error("entry must not start or end with whitespace");
+  }
+  if (!isSingleLine(text)) throw new Error("entry must be a single line");
+  if (!mentionsDiffStats(text)) {
+    throw new Error("entry must mention the 214 files and the +3,812/-3,809 diff stats");
   }
 }
 
